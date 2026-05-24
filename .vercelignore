@@ -1,0 +1,6 @@
+data/off/*.parquet
+data/off/*.duckdb*
+data/off/etl-report.json
+en.openfoodfacts.org.products.csv
+*.log
+tasks/

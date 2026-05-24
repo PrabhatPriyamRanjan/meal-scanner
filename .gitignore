@@ -1,0 +1,36 @@
+node_modules
+.next
+out
+build
+dist
+
+# Env / secrets — extra-broad
+.env
+.env.*
+!.env.local.example
+.env*.local
+*.pem
+*.key
+service-account*.json
+credentials*.json
+gcloud-key*.json
+
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Big data
+en.openfoodfacts.org.products.csv
+data/off/*.parquet
+data/off/*.duckdb*
+data/off/etl-report.json
+
+# But ship the lite index
+!public/data/off-lite.json
+
+# Build / deploy artifacts
+.vercel
+.turbo
+tsconfig.tsbuildinfo
+.cache/

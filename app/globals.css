@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html, body {
+    @apply bg-bg text-ink antialiased;
+    /* Warm ambient glows — top-right amber stove, bottom-left sage herb. */
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(245,158,11,0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(92,184,116,0.08), transparent 60%),
+      #0e0c0a;
+  }
+  ::selection { background: rgba(245,158,11,0.35); }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-card/80 border border-line rounded-2xl backdrop-blur-md shadow-card;
+  }
+  .card-warm {
+    @apply card;
+    background:
+      linear-gradient(135deg, rgba(245,158,11,0.04), rgba(92,184,116,0.02)),
+      rgba(28,24,20,0.85);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 h-10 text-sm font-medium
+           transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none
+           active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-black hover:bg-brand-400;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 0 1px rgba(92,184,116,0.30), 0 12px 48px -12px rgba(92,184,116,0.40);
+  }
+  .btn-warm {
+    @apply btn text-black;
+    background: linear-gradient(135deg, #f59e0b, #ea7c0b);
+  }
+  .btn-warm:hover { box-shadow: 0 8px 24px -8px rgba(245,158,11,0.55); }
+  .btn-ghost {
+    @apply btn bg-bg-soft text-ink hover:bg-bg-card border border-line;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs
+           bg-bg-chip border border-line text-ink-dim;
+  }
+  .pill-warm {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs
+           bg-kcal/15 border border-kcal/30 text-kcal;
+  }
+  .pill-sage {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs
+           bg-brand-500/15 border border-brand-500/30 text-brand-400;
+  }
+  .pill-water {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs
+           bg-water/15 border border-water/30 text-water;
+  }
+  .label {
+    @apply text-xs uppercase tracking-wider text-ink-faint;
+  }
+  .skeleton {
+    background: linear-gradient(90deg,#1a140f 0,#221a13 40%,#1a140f 80%);
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded-md;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  /* Subtle plate-pattern background — concentric warm rings. */
+  .plate-bg {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(245,158,11,0.04) 0, rgba(245,158,11,0.04) 0.5px, transparent 0.5px) 0 0/24px 24px,
+      radial-gradient(circle at 50% 50%, rgba(92,184,116,0.03) 0, rgba(92,184,116,0.03) 0.5px, transparent 0.5px) 12px 12px/24px 24px;
+  }
+  /* For the streak chip — warm ember glow that pulses gently. */
+  .ember-glow {
+    box-shadow:
+      0 0 0 1px rgba(245,158,11,0.35),
+      0 0 12px 0 rgba(245,158,11,0.45),
+      0 0 24px 0 rgba(245,158,11,0.20);
+  }
+  /* Ring track gradient for goal-hit state. */
+  .ring-celebrate {
+    filter: drop-shadow(0 0 8px rgba(245,158,11,0.55));
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  /* "Lift on hover" — used on cards that are clickable. */
+  .hover-lift {
+    @apply transition-transform duration-200;
+  }
+  .hover-lift:hover { transform: translateY(-2px); }
+}

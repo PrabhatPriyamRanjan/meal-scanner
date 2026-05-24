@@ -1,0 +1,15 @@
+{
+  "name": "Plate IQ — Meal Scanner",
+  "short_name": "Plate IQ",
+  "description": "Snap a meal, get the most accurate nutrition on the planet.",
+  "start_url": "/scan",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["health", "lifestyle", "food"]
+}
